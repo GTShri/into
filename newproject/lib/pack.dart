@@ -1,0 +1,95 @@
+import 'package:carousel_slider/carousel_slider.dart';
+import 'package:flutter/material.dart';
+
+class Pack extends StatefulWidget {
+  const Pack({super.key});
+
+  @override
+  State<Pack> createState() => _PackState();
+}
+
+class _PackState extends State<Pack> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            SizedBox(
+              height: 400,
+              child: GridView.builder(
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2
+                  ),
+                  itemCount: 4,
+                  itemBuilder: (BuildContext context, int itemIndex) {
+                    return Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Container(
+                        height: 100,
+                        width: 150,
+                        color: Colors.red,
+                      ),
+                    );
+                  }
+              ),
+            ),
+
+           SizedBox(
+              height: 300,
+              child: ListView.builder(
+                scrollDirection: Axis.horizontal,
+                  itemCount: 5,
+                  itemBuilder: (BuildContext context, int itemIndex) {
+                    return Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Container(
+                            height: 100,
+                            width: 150,
+                            color: Colors.red,
+                          ),
+                        ),
+                        Text("data")
+                      ],
+                    );
+                  }
+              ),
+            ),
+
+
+            CarouselSlider.builder(
+              options: CarouselOptions(
+                height: 200,
+                aspectRatio: 16/9,
+                viewportFraction: 0.8,
+                initialPage: 0,
+                enableInfiniteScroll: true,
+                reverse: false,
+                autoPlay: true,
+                autoPlayInterval: Duration(seconds: 3),
+                autoPlayAnimationDuration: Duration(milliseconds: 800),
+                autoPlayCurve: Curves.fastOutSlowIn,
+                enlargeCenterPage: true,
+                enlargeFactor: 0.3,
+               // onPageChanged: callbackFunction,
+                scrollDirection: Axis.horizontal,
+              ),
+              itemCount: 15,
+              itemBuilder: (BuildContext context, int itemIndex, int pageViewIndex) {
+               return Container(
+                  width: 300,
+                  color: Colors.red,
+                  child: Text(itemIndex.toString()),
+                );
+              }
+
+            )
+
+          ],
+        ),
+      ),
+    );
+  }
+}
